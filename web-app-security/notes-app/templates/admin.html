@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Admin - Notes{% endblock %}
+{% block content %}
+<h1>Admin</h1>
+<h2>Users</h2>
+<table>
+  <tr><th>ID</th><th>Username</th><th>Name</th><th>Role</th></tr>
+  {% for u in users %}
+    <tr><td>{{ u.id }}</td><td>{{ u.username }}</td><td>{{ u.display_name }}</td><td>{{ u.role }}</td></tr>
+  {% endfor %}
+</table>
+<h2>Ping a host</h2>
+<form method="post" action="/admin/ping">
+  <input name="host" placeholder="127.0.0.1">
+  <button type="submit">Ping</button>
+</form>
+<h2>Check a URL</h2>
+<form method="post" action="/admin/check-url">
+  <input name="url" placeholder="https://example.com/">
+  <button type="submit">Check</button>
+</form>
+{% if output is not none %}
+<h2>Output</h2>
+<pre class="output">{{ output }}</pre>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,15 @@
+# Acme Widgets - local vulnerability advisory feed (offline copy)
+#
+# This is a small, made-up advisory feed used only by the Ethical Hacking
+# Basics course. Every product, version and CVSS score here is invented for
+# the lab. None of it is a real product or a real CVE. Match the version a
+# scan reports against the "affected" range to decide if an advisory applies.
+#
+# Fields are separated by " | ":
+#   id | product | affected | fixed_in | cvss | severity | summary
+#
+ACME-2026-0001 | AcmeHTTP | <1.5 | 1.5 | 6.1 | medium | Reflected header injection in error pages
+ACME-2026-0002 | AcmeFTP | <2.4.0 | 2.4.0 | 9.8 | critical | Unauthenticated command execution via a crafted LIST request
+ACME-2026-0003 | AcmeFTP | >=2.4.0,<2.4.4 | 2.4.4 | 5.3 | medium | Directory listing discloses exact file sizes to anonymous users
+ACME-2026-0004 | WidgetCMS | <3.2 | 3.2 | 8.8 | high | SQL injection in the search parameter
+ACME-2026-0005 | AcmeHTTP | all | none | 0.0 | info | Default Server header reveals the exact product version

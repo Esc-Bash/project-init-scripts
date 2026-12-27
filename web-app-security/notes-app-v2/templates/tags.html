@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Tags - Notes{% endblock %}
+{% block content %}
+<h1>Tags</h1>
+<p>{% for t in tags %}<a class="tag" href="/tags?name={{ t.name }}">#{{ t.name }}</a> {% endfor %}</p>
+{% if name %}
+<h2>Notes tagged {{ name }}</h2>
+<ul class="notes">
+  {% for note in notes %}
+    <li><a href="/notes/{{ note.id }}">{{ note.title }}</a></li>
+  {% else %}
+    <li>No notes found.</li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

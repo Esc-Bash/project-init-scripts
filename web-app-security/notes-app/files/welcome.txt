@@ -1,0 +1,7 @@
+Welcome to Notes.
+
+Notes is where the platform team keeps checklists, on-call notes and
+meeting notes. Private notes are only for you. Shared notes are for
+the whole team.
+
+Questions: ask in #platform-team.

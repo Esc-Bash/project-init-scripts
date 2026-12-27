@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Users - Notes{% endblock %}
+{% block content %}
+<h1>Users</h1>
+<table>
+  <tr><th>ID</th><th>Username</th><th>Name</th><th>Role</th></tr>
+  {% for u in users %}
+    <tr><td>{{ u.id }}</td><td>{{ u.username }}</td><td>{{ u.display_name }}</td><td>{{ u.role }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

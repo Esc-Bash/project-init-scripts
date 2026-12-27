@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Team notes</h1>
+<form method="get" action="/notes" class="search">
+  <input name="q" value="{{ q }}" placeholder="Search titles">
+  <button type="submit">Search</button>
+</form>
+{% if q %}<p class="results">Results for: {{ q }}</p>{% endif %}
+<ul class="notes">
+  {% for note in notes %}
+    <li><a href="/notes/{{ note.id }}">{{ note.title }}</a></li>
+  {% else %}
+    <li>No notes found.</li>
+  {% endfor %}
+</ul>
+<p class="files">Attachments: <a href="/attachments?name=onboarding.txt">onboarding.txt</a>, <a href="/attachments?name=oncall-rota.txt">oncall-rota.txt</a></p>
+{% endblock %}

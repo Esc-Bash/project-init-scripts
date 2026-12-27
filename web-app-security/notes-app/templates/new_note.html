@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}New note - Notes{% endblock %}
+{% block content %}
+<h1>New note</h1>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="post" action="/notes/new">
+  <label>Title <input name="title"></label>
+  <label>Text <textarea name="body" rows="8"></textarea></label>
+  <label class="inline"><input type="checkbox" name="shared" value="1"> Share with the team</label>
+  <button type="submit">Save</button>
+</form>
+{% endblock %}

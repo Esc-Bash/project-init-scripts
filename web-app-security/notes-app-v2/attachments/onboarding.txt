@@ -1,0 +1,5 @@
+Onboarding for new platform engineers
+
+Day 1: get your laptop, join #platform-team, read the deploy checklist note.
+Day 2: shadow the on-call engineer.
+Day 3: do your first staging deploy with a buddy.

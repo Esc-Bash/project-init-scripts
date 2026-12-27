@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Team - Notes{% endblock %}
+{% block content %}
+<h1>The team</h1>
+<ul class="team">
+  {% for card in cards %}{{ card }}{% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Notes{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <strong>Notes 2.0</strong>
+    {% if user %}
+      <nav>
+        <a href="/notes">All notes</a>
+        <a href="/tags">Tags</a>
+        <a href="/team">Team</a>
+        {% if user.role == "admin" %}<a href="/admin/users">Users</a>{% endif %}
+        <a href="/logout">Log out</a>
+      </nav>
+      <span class="who">Signed in as {{ user.display_name }}</span>
+    {% endif %}
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

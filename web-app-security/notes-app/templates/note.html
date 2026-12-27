@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ note.title }} - Notes{% endblock %}
+{% block content %}
+<h1>{{ note.title }}</h1>
+<p class="meta">By {{ owner.display_name }}{% if note.shared %} - shared with the team{% else %} - private{% endif %}</p>
+{# VULNERABLE (topic 04): |safe prints the note body as raw HTML, scripts included. #}
+<div class="body">{{ note.body|safe }}</div>
+<p><a href="/notes">Back to all notes</a></p>
+{% endblock %}

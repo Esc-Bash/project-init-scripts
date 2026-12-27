@@ -1,0 +1,7 @@
+Runbook: restart the payments-api workers
+
+1. Check the queue length on the dashboard.
+2. Drain one worker at a time:   workerctl drain payments-api-1
+3. Wait for "drained", then:     workerctl restart payments-api-1
+4. Repeat for the other workers.
+5. Post a short note in #platform-team when you are done.

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Notes{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <strong>Notes</strong>
+    {% if user %}
+      <nav>
+        <a href="/notes">All notes</a>
+        <a href="/notes/new">New note</a>
+        {# The Admin link is hidden from people who are not admins. Hiding a link is not a security check. #}
+        {% if user.role == "admin" %}<a href="/admin">Admin</a>{% endif %}
+        <a href="/logout">Log out</a>
+      </nav>
+      <span class="who">Signed in as {{ user.display_name }}</span>
+    {% endif %}
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

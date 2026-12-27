@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ note.title }} - Notes{% endblock %}
+{% block content %}
+<h1>{{ note.title }}</h1>
+<p class="meta">{% if note.shared %}Shared with the team{% else %}Private{% endif %}
+  {% for t in tags %}<a class="tag" href="/tags?name={{ t.name }}">#{{ t.name }}</a> {% endfor %}</p>
+<div class="body">{{ note.body }}</div>
+<p><a href="/export/{{ note.id }}">Export as text</a> - <a href="/notes">Back to all notes</a></p>
+{% endblock %}
