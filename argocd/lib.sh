@@ -340,7 +340,9 @@ if [[ "$DRY_RUN" != "1" ]]; then
   LOGGED_IN=0
   ADMIN_PW=""
   for _ in $(seq 1 20); do
-    ADMIN_PW="$(argocd admin initial-password -n argocd 2>>"$LOG" | head -1 | tr -d '\r')"
+    # sed reads to the end: with pipefail, head -1 closing the pipe early kills
+    # argocd with SIGPIPE now and then, and a not-yet-ready secret must retry, not abort
+    ADMIN_PW="$({ argocd admin initial-password -n argocd 2>>"$LOG" || true; } | sed -n '1p' | tr -d '\r')"
     [[ -n "$ADMIN_PW" ]] && break
     sleep 3
   done
@@ -380,17 +382,28 @@ if [[ "$DRY_RUN" != "1" ]]; then
     sleep 2
   done
   (( FORK_OK == 1 )) || die "the fork ${LOGIN}/argocd-example-apps did not appear on GitHub"
+  NEW_MACHINE=0
   if [[ ! -d "${CLONE_DIR}/.git" ]]; then
     run git clone "$FORK_URL" "$CLONE_DIR"
+    NEW_MACHINE=1
   fi
   cd "$CLONE_DIR"
   run git fetch origin
-  if git ls-remote --exit-code --heads origin "$TOPIC_BRANCH" >>"$LOG" 2>&1; then
+  if (( NEW_MACHINE == 1 )); then
+    # A new machine has an empty cluster, so the topic is done again from its
+    # first task. Commits left on the topic branch by an earlier machine would
+    # make those tasks fail (edits already made, manifests the cluster cannot
+    # apply yet), so the branch starts again from master. It is the learner's
+    # own practice fork. Running the script again on this machine keeps the work.
+    run git checkout -B "$TOPIC_BRANCH" origin/master
+    run git push --force -u origin "$TOPIC_BRANCH"
+  elif git ls-remote --exit-code --heads origin "$TOPIC_BRANCH" >>"$LOG" 2>&1; then
     run git checkout -B "$TOPIC_BRANCH" "origin/${TOPIC_BRANCH}"
+    run git push -u origin "$TOPIC_BRANCH"
   else
     run git checkout -B "$TOPIC_BRANCH" origin/master
+    run git push -u origin "$TOPIC_BRANCH"
   fi
-  run git push -u origin "$TOPIC_BRANCH"
 fi
 ok "fork ready, branch ${TOPIC_BRANCH} pushed, clone at ${CLONE_DIR}"
 
